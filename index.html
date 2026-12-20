@@ -1,0 +1,2439 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kirania's Vocab Snakes & Ladders</title>
+  <style>
+    /* =========================================================
+       DESIGN TOKENS & OFFLINE-READY ROUNDED TYPOGRAPHY
+       ========================================================= */
+    :root {
+      --bg-gradient: linear-gradient(160deg, #e0f2fe 0%, #f0fdf4 50%, #fef9c3 100%);
+      --card-bg: #ffffff;
+      --ink: #1e293b;
+      --ink-muted: #475569;
+      --sky: #38bdf8;
+      --sky-dark: #0284c7;
+      --mint: #34d399;
+      --mint-dark: #059669;
+      --yellow: #fbbf24;
+      --yellow-dark: #d97706;
+      --coral: #fb7185;
+      --coral-dark: #e11d48;
+      --purple: #a78bfa;
+      --purple-dark: #7c3aed;
+      --border-soft: #e2e8f0;
+      --shadow-sm: 0 3px 0 rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.14);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --font-round: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Trebuchet MS", "Arial Rounded MT Bold", "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-round);
+      color: var(--ink);
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 12px 24px;
+    }
+
+    /* =========================================================
+       LAYOUT CONTAINERS & SCREENS
+       ========================================================= */
+    .app-shell {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeUp 0.28s ease;
+    }
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+    }
+
+    /* =========================================================
+       TOP HEADER
+       ========================================================= */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: var(--radius-lg);
+      padding: 10px 14px;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid #fff;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fde047, #fb923c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 #d97706;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #0f172a;
+      margin: 0;
+    }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sky-dark);
+      margin: 2px 0 0;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       BUTTONS (TACTILE, CHILD-FRIENDLY)
+       ========================================================= */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.1s ease;
+    }
+    button:active {
+      transform: translateY(2px);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.16);
+    }
+    .btn:active {
+      box-shadow: 0 2px 0 rgba(0,0,0,0.16);
+    }
+    .btn-sm {
+      padding: 8px 11px;
+      font-size: 12px;
+      border-radius: 12px;
+    }
+    .btn-sky { background: var(--sky); color: #082f49; box-shadow: 0 4px 0 var(--sky-dark); }
+    .btn-mint { background: var(--mint); color: #064e3b; box-shadow: 0 4px 0 var(--mint-dark); }
+    .btn-yellow { background: var(--yellow); color: #451a03; box-shadow: 0 4px 0 var(--yellow-dark); }
+    .btn-coral { background: var(--coral); color: #4c0519; box-shadow: 0 4px 0 var(--coral-dark); }
+    .btn-purple { background: var(--purple); color: #2e1065; box-shadow: 0 4px 0 var(--purple-dark); }
+    .btn-soft {
+      background: #f1f5f9;
+      color: var(--ink);
+      box-shadow: 0 3px 0 #cbd5e1;
+    }
+    .btn-block { width: 100%; }
+
+    /* =========================================================
+       SETUP SCREEN
+       ========================================================= */
+    .hero-banner {
+      background: linear-gradient(135deg, #bae6fd 0%, #bbf7d0 55%, #fef08a 100%);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      text-align: center;
+      border: 2px solid #fff;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-banner h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      color: #0f172a;
+    }
+    .hero-banner p {
+      margin: 0;
+      font-size: 13px;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .mode-btn {
+      padding: 12px 10px;
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      border: 2.5px solid var(--border-soft);
+      text-align: center;
+      font-weight: 800;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .mode-btn.selected {
+      background: #e0f2fe;
+      border-color: var(--sky-dark);
+      color: #0c4a6e;
+      box-shadow: 0 3px 0 #7dd3fc;
+    }
+    .mode-btn span {
+      display: block;
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .count-pills {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .count-pill {
+      flex: 1;
+      padding: 8px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      border: 2px solid transparent;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .count-pill.selected {
+      background: #fef3c7;
+      border-color: var(--yellow-dark);
+      color: #78350f;
+    }
+
+    .players-config {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .player-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: var(--radius-md);
+      border: 2px solid #e2e8f0;
+    }
+    .player-row-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .player-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .player-input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fff;
+      min-width: 0;
+    }
+    .player-input:focus {
+      outline: none;
+      border-color: var(--sky-dark);
+    }
+    .avatar-picker {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .avatar-opt {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      font-size: 19px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .avatar-opt.selected {
+      background: #dcfce7;
+      border-color: var(--mint-dark);
+      transform: scale(1.08);
+    }
+
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    @media (min-width: 600px) {
+      .level-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .level-card {
+      padding: 10px;
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      border: 2.5px solid #e2e8f0;
+      text-align: left;
+      color: var(--ink);
+    }
+    .level-card.selected {
+      background: #fef9c3;
+      border-color: var(--yellow-dark);
+      box-shadow: 0 3px 0 #fde047;
+    }
+    .level-card .lvl-title {
+      font-weight: 900;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+    .level-card .lvl-desc {
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    /* =========================================================
+       GAME SCREEN (SCOREBOARD + 5x5 BOARD + DICE DOCK)
+       ========================================================= */
+    .scoreboard {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .score-chip {
+      flex: 1;
+      min-width: 110px;
+      background: #fff;
+      border-radius: 15px;
+      padding: 8px 10px;
+      border: 2.5px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .score-chip.active-turn {
+      border-color: var(--sky-dark);
+      background: #f0f9ff;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 #bae6fd;
+    }
+    .score-avatar {
+      font-size: 24px;
+      line-height: 1;
+    }
+    .score-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .score-name {
+      font-weight: 800;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .score-meta {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      display: flex;
+      gap: 6px;
+    }
+
+    .board-wrapper {
+      position: relative;
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      box-shadow: var(--shadow-md);
+      border: 3px solid #bae6fd;
+    }
+
+    .board-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      gap: 6px;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+    }
+
+    .board-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .cell {
+      position: relative;
+      border-radius: 14px;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: inset 0 -3px 0 rgba(0,0,0,0.06);
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .cell-c1 { background: #e0f2fe; }
+    .cell-c2 { background: #dcfce7; }
+    .cell-c3 { background: #fef9c3; }
+    .cell-c4 { background: #ffe4e6; }
+    .cell-c5 { background: #ede9fe; }
+
+    .cell.cell-start {
+      background: linear-gradient(135deg, #86efac, #34d399);
+      color: #064e3b;
+    }
+    .cell.cell-finish {
+      background: linear-gradient(135deg, #fde047, #fb923c);
+      color: #451a03;
+    }
+    .cell.cell-ladder {
+      border-color: #10b981;
+    }
+    .cell.cell-snake {
+      border-color: #f43f5e;
+    }
+    .cell.cell-star {
+      border-color: #f59e0b;
+    }
+
+    .cell-num {
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 900;
+      color: rgba(15, 23, 42, 0.7);
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 6px;
+      padding: 1px 5px;
+      line-height: 1.2;
+    }
+    .cell-badge {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      font-size: 11px;
+      line-height: 1;
+    }
+    .cell-emoji {
+      font-size: clamp(16px, 4.2vw, 24px);
+      line-height: 1.1;
+      margin-top: 1px;
+    }
+    .cell-word {
+      font-size: clamp(9px, 2.2vw, 12px);
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.1;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tokens-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      pointer-events: none;
+      z-index: 4;
+      padding: 4px;
+    }
+    .token {
+      width: clamp(22px, 5vw, 30px);
+      height: clamp(22px, 5vw, 30px);
+      border-radius: 50%;
+      background: #fff;
+      border: 2.5px solid #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(13px, 3.2vw, 18px);
+      box-shadow: 0 3px 6px rgba(0,0,0,0.22);
+      animation: popIn 0.22s ease;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.5); }
+      70% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+
+    /* Dice Control Bar */
+    .dice-dock {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-md);
+      border: 2px solid #fff;
+    }
+    .turn-box {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .turn-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+    .turn-player {
+      font-size: 17px;
+      font-weight: 900;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dice-face {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #ffffff, #f1f5f9);
+      border: 3px solid #0284c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 900;
+      color: #0f172a;
+      box-shadow: 0 4px 0 #7dd3fc;
+      flex-shrink: 0;
+    }
+    .dice-face.rolling {
+      animation: diceShake 0.45s ease infinite;
+    }
+    @keyframes diceShake {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-14deg) scale(1.08); }
+      50% { transform: rotate(14deg) scale(1.1); }
+      75% { transform: rotate(-8deg) scale(1.05); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+    .btn-roll {
+      padding: 13px 20px;
+      font-size: 16px;
+      border-radius: 16px;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       MODALS (VOCAB CARD & MINI DICTIONARY)
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: var(--shadow-lg);
+      border: 3px solid #fff;
+      animation: modalPop 0.22s ease;
+    }
+    @keyframes modalPop {
+      from { transform: scale(0.92) translateY(10px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .modal-type-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .pill-normal { background: #e0f2fe; color: #0369a1; }
+    .pill-ladder { background: #dcfce7; color: #047857; }
+    .pill-snake { background: #ffe4e6; color: #be123c; }
+    .pill-star { background: #fef3c7; color: #b45309; }
+
+    .vocab-hero {
+      text-align: center;
+      background: linear-gradient(180deg, #f8fafc, #f0f9ff);
+      border-radius: 20px;
+      padding: 14px;
+      border: 2px solid #e0f2fe;
+      margin-bottom: 12px;
+    }
+    .vocab-emoji {
+      font-size: 48px;
+      line-height: 1.1;
+    }
+    .vocab-picture-badge {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 8px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #fef9c3, #e0f2fe);
+      border: 3px solid #ffffff;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.1), inset 0 -3px 0 rgba(15, 23, 42, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      line-height: 1;
+    }
+    .vocab-word {
+      font-size: 32px;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 4px 0 6px;
+      letter-spacing: 0.3px;
+    }
+    .vocab-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .vocab-meaning-pill {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 800;
+      color: #065f46;
+      background: #d1fae5;
+      border: 1.5px solid #6ee7b7;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .vocab-meaning-pill.hidden {
+      display: none;
+    }
+    .vocab-phonetic {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0284c7;
+      background: #e0f2fe;
+      border: 1.5px solid #7dd3fc;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .dict-meaning-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: #065f46;
+      background: #d1fae5;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-left: 4px;
+    }
+    .dict-sentence {
+      font-size: 11.5px;
+      color: #334155;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .vocab-phonetic {
+      display: inline-block;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0284c7;
+      background: #e0f2fe;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+
+    .audio-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .sentence-box {
+      background: #fffbeb;
+      border: 2px solid #fde68a;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .sentence-text {
+      font-size: 17px;
+      font-weight: 800;
+      color: #1e293b;
+      margin: 0 0 8px;
+      line-height: 1.35;
+    }
+    .meaning-text {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1.5px dashed #fcd34d;
+      font-size: 14px;
+      font-weight: 700;
+      color: #92400e;
+      display: none;
+    }
+    .meaning-text.show {
+      display: block;
+    }
+
+    .challenge-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+    }
+    .challenge-prompt {
+      font-size: 14px;
+      font-weight: 800;
+      color: #334155;
+      margin: 0 0 10px;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .feedback-msg {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      min-height: 18px;
+    }
+    .speech-note {
+      font-size: 11px;
+      color: #b45309;
+      margin-top: 6px;
+      font-weight: 700;
+      display: none;
+    }
+
+    /* Mic Pronunciation Checker */
+    .mic-box {
+      background: #f0fdf4;
+      border: 2px solid #bbf7d0;
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .mic-status {
+      font-size: 12px;
+      font-weight: 800;
+      color: #166534;
+      margin-top: 6px;
+      min-height: 16px;
+    }
+    .mic-transcript {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 4px;
+    }
+    .btn-mic.listening {
+      background: var(--coral);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--coral-dark);
+      animation: micPulse 1s ease-in-out infinite;
+    }
+    @keyframes micPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    /* Dictionary Modal */
+    .dict-filter {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .dict-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 55vh;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .dict-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 10px;
+    }
+    .dict-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .dict-emoji { font-size: 26px; }
+    .dict-word { font-weight: 900; font-size: 15px; color: #0f172a; }
+    .dict-sub { font-size: 12px; color: var(--ink-muted); font-weight: 600; }
+    .status-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 4px;
+    }
+    .badge-mastered { background: #dcfce7; color: #166534; }
+    .badge-review { background: #ffe4e6; color: #9f1239; }
+
+    /* =========================================================
+       FINISH SCREEN & CONFETTI
+       ========================================================= */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+      display: none;
+    }
+    .leaderboard {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .leader-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-weight: 800;
+    }
+    .leader-row.first {
+      background: #fef9c3;
+      border-color: var(--yellow-dark);
+    }
+    .review-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .review-chip {
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Footer & Toast */
+    .app-footer {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      opacity: 0.9;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 80;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================
+       FULLSCREEN FIT-TO-VIEWPORT (NO VERTICAL/HORIZONTAL SCROLL)
+       ========================================================= */
+    html:fullscreen,
+    html:-webkit-full-screen,
+    html.is-fullscreen,
+    html.is-fullscreen body,
+    html:fullscreen body,
+    html:-webkit-full-screen body {
+      height: 100vh;
+      height: 100dvh;
+      width: 100vw;
+      overflow: hidden !important;
+      padding: 6px 10px;
+    }
+
+    html:fullscreen .app-shell,
+    html:-webkit-full-screen .app-shell,
+    html.is-fullscreen .app-shell {
+      height: 100%;
+      max-width: 100%;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    html:fullscreen .app-header,
+    html:-webkit-full-screen .app-header,
+    html.is-fullscreen .app-header {
+      padding: 6px 12px;
+      flex-shrink: 0;
+    }
+
+    html:fullscreen .screen.active,
+    html:-webkit-full-screen .screen.active,
+    html.is-fullscreen .screen.active {
+      flex: 1;
+      min-height: 0;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    html:fullscreen #setupScreen.active,
+    html:-webkit-full-screen #setupScreen.active,
+    html.is-fullscreen #setupScreen.active,
+    html:fullscreen #finishScreen.active,
+    html:-webkit-full-screen #finishScreen.active,
+    html.is-fullscreen #finishScreen.active {
+      overflow-y: auto;
+    }
+
+    html:fullscreen #gameScreen.active,
+    html:-webkit-full-screen #gameScreen.active,
+    html.is-fullscreen #gameScreen.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    html:fullscreen .scoreboard,
+    html:-webkit-full-screen .scoreboard,
+    html.is-fullscreen .scoreboard {
+      width: 100%;
+      max-width: 720px;
+      flex-shrink: 0;
+      padding-bottom: 0;
+    }
+
+    html:fullscreen .board-wrapper,
+    html:-webkit-full-screen .board-wrapper,
+    html.is-fullscreen .board-wrapper {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+
+    html:fullscreen .board-grid,
+    html:-webkit-full-screen .board-grid,
+    html.is-fullscreen .board-grid {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: 1 / 1;
+      background: #fff;
+      padding: 8px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 3px solid #bae6fd;
+    }
+
+    html:fullscreen .dice-dock,
+    html:-webkit-full-screen .dice-dock,
+    html.is-fullscreen .dice-dock {
+      width: 100%;
+      max-width: 720px;
+      flex-shrink: 0;
+      padding: 8px 14px;
+    }
+
+    html:fullscreen .app-footer,
+    html:-webkit-full-screen .app-footer,
+    html.is-fullscreen .app-footer {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon">🎲</div>
+        <div>
+          <h1 class="brand-title">Kirania's Vocab Snakes & Ladders</h1>
+          <p class="brand-sub" id="headerSubtitle">Level 1: Starter • 100% Offline</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-sm btn-sky" id="btnToggleFullscreen" type="button" title="Mode Layar Penuh">⛶ Full</button>
+        <button class="btn btn-sm btn-yellow" id="btnOpenDict" type="button">📖 Kamus Mini</button>
+        <button class="btn btn-sm btn-soft" id="btnBackSetup" type="button" style="display:none;">🏠 Menu</button>
+      </div>
+    </header>
+
+    <!-- SCREEN 1: SETUP -->
+    <section id="setupScreen" class="screen active">
+      <div class="hero-banner">
+        <h2>Belajar English Sambil Main! 🎉</h2>
+        <p>Lempar dadu, dengarkan pelafalan, ucapkan kalimat pendek, dan kumpulkan bintang ⭐</p>
+      </div>
+
+      <div class="card">
+        <p class="section-label">1. Pilih Mode Bermain</p>
+        <div class="mode-grid">
+          <button type="button" class="mode-btn selected" id="modeSoloBtn" data-mode="solo">
+            <span>🦄</span>
+            Solo Practice<br><small style="font-weight:600;color:#475569;">1 Pemain</small>
+          </button>
+          <button type="button" class="mode-btn" id="modeTeamBtn" data-mode="vs">
+            <span>👨‍👧</span>
+            Vs / Tim<br><small style="font-weight:600;color:#475569;">2–4 Pemain</small>
+          </button>
+        </div>
+
+        <div class="count-pills" id="playerCountRow" style="display:none;">
+          <button type="button" class="count-pill selected" data-count="2">2 Pemain</button>
+          <button type="button" class="count-pill" data-count="3">3 Pemain</button>
+          <button type="button" class="count-pill" data-count="4">4 Pemain</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="section-label">2. Nama Pemain & Avatar</p>
+        <div class="players-config" id="playersConfig"></div>
+      </div>
+
+      <div class="card">
+        <p class="section-label">3. Pilih Level Kosakata</p>
+        <div class="level-grid" id="levelGrid">
+          <button type="button" class="level-card selected" data-level="1">
+            <div class="lvl-title">Level 1 • Starter</div>
+            <div class="lvl-desc">Kata rumah & dasar</div>
+          </button>
+          <button type="button" class="level-card" data-level="2">
+            <div class="lvl-title">Level 2 • Explorer</div>
+            <div class="lvl-desc">Sekolah & perasaan</div>
+          </button>
+          <button type="button" class="level-card" data-level="3">
+            <div class="lvl-title">Level 3 • Builder</div>
+            <div class="lvl-desc">Aktivitas & hobi</div>
+          </button>
+          <button type="button" class="level-card" data-level="4">
+            <div class="lvl-title">Level 4 • Champion</div>
+            <div class="lvl-desc">Percakapan harian</div>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-mint btn-block" id="btnStartGame" style="font-size:18px;padding:15px;">
+        🚀 Mulai Main Sekarang!
+      </button>
+    </section>
+
+    <!-- SCREEN 2: ACTIVE GAME -->
+    <section id="gameScreen" class="screen">
+      <div class="scoreboard" id="scoreboard"></div>
+
+      <div class="board-wrapper">
+        <div class="board-grid" id="boardGrid">
+          <svg class="board-svg" id="boardSvg" viewBox="0 0 500 500" preserveAspectRatio="none"></svg>
+        </div>
+      </div>
+
+      <div class="dice-dock">
+        <div class="turn-box">
+          <span class="turn-label">Giliran Sekarang</span>
+          <span class="turn-player" id="turnPlayerText">🦄 Kirania</span>
+        </div>
+        <div class="dice-face" id="diceFace">🎲</div>
+        <button type="button" class="btn btn-sky btn-roll" id="btnRollDice">Kocok Dadu!</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: FINISH -->
+    <section id="finishScreen" class="screen">
+      <div class="card" style="text-align:center;">
+        <div style="font-size:52px;">🏆</div>
+        <h2 style="margin:6px 0;font-size:26px;" id="winnerHeadline">Hebat! Finish!</h2>
+        <p style="margin:0;color:#475569;font-weight:700;font-size:14px;">Semua sudah sampai di kotak 25 dengan penuh semangat!</p>
+
+        <div class="leaderboard" id="leaderboard"></div>
+
+        <div style="text-align:left;margin-top:14px;">
+          <p class="section-label">✨ 3 Kata Hebat Hari Ini (Ulangi Yuk!)</p>
+          <div class="review-chips" id="sessionReviewList"></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;">
+          <button type="button" class="btn btn-mint" id="btnPlayAgain">🔄 Main Lagi</button>
+          <button type="button" class="btn btn-sky" id="btnFinishMenu">🏠 Ganti Level</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      Kirania's Vocab Snakes & Ladders • 100% Offline Ready
+    </footer>
+  </div>
+
+  <!-- MODAL: VOCABULARY CARD -->
+  <div class="modal-backdrop" id="vocabModal">
+    <div class="modal-card">
+      <div id="modalTypePill" class="modal-type-pill pill-normal">🟩 Kotak Kosakata</div>
+
+      <div class="vocab-hero">
+        <div class="vocab-picture-badge" id="modalEmoji">✏️</div>
+        <div class="vocab-word" id="modalWord">borrow</div>
+        <div class="vocab-badges">
+          <div class="vocab-meaning-pill" id="modalWordMeaning">Arti: meminjam</div>
+          <div class="vocab-phonetic" id="modalPhonetic">Cara baca: bo-rou</div>
+        </div>
+        <button type="button" class="btn btn-sm btn-yellow" id="btnToggleMeaning" style="margin-bottom:4px;">🙈 Sembunyikan Arti</button>
+
+        <div class="audio-row">
+          <button type="button" class="btn btn-sm btn-sky" id="btnSpeakWordNormal">🔊 Dengar Kata</button>
+          <button type="button" class="btn btn-sm btn-purple" id="btnSpeakWordSlow">🐢 Lambat (0.75x)</button>
+        </div>
+        <div class="speech-note" id="speechFallbackNote">
+          Audio perangkat tidak tersedia. Ikuti panduan bunyi di atas ya!
+        </div>
+      </div>
+
+      <div class="sentence-box">
+        <p class="sentence-text" id="modalSentence">"Can I borrow your pencil?"</p>
+        <div class="audio-row" style="margin-bottom:8px;">
+          <button type="button" class="btn btn-sm btn-sky" id="btnSpeakSentNormal">🔊 Dengar Kalimat</button>
+          <button type="button" class="btn btn-sm btn-purple" id="btnSpeakSentSlow">🐢 Lambat (0.75x)</button>
+        </div>
+        <div class="meaning-text show" id="modalMeaning">Boleh aku pinjam pensilmu?</div>
+      </div>
+
+      <div class="mic-box" id="micBox">
+        <button type="button" class="btn btn-sm btn-mint btn-block btn-mic" id="btnMicCheck">
+          🎤 Cek Pengucapan (Ucapkan Kata)
+        </button>
+        <div class="mic-status" id="micStatus">Tekan tombol lalu ucapkan kata di atas dalam bahasa Inggris.</div>
+        <div class="mic-transcript" id="micTranscript"></div>
+      </div>
+
+      <div class="challenge-box">
+        <p class="challenge-prompt" id="challengePrompt">Ucapkan ulang kalimatnya bersama Ayah!</p>
+        <div id="challengeControls"></div>
+        <div class="feedback-msg" id="challengeFeedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MINI DICTIONARY -->
+  <div class="modal-backdrop" id="dictModal">
+    <div class="modal-card" style="max-width:520px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <h3 style="margin:0;font-size:19px;">📖 Kamus Mini</h3>
+        <button type="button" class="btn btn-sm btn-soft" id="btnCloseDict">✖ Tutup</button>
+      </div>
+      <div class="dict-filter" id="dictFilter">
+        <button type="button" class="btn btn-sm btn-sky" data-dlevel="all">Semua</button>
+        <button type="button" class="btn btn-sm btn-soft" data-dlevel="1">Lv 1</button>
+        <button type="button" class="btn btn-sm btn-soft" data-dlevel="2">Lv 2</button>
+        <button type="button" class="btn btn-sm btn-soft" data-dlevel="3">Lv 3</button>
+        <button type="button" class="btn btn-sm btn-soft" data-dlevel="4">Lv 4</button>
+      </div>
+      <div class="dict-list" id="dictList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================================
+       1. VOCABULARY BANK (4 TIERED LEVELS — 96 WORDS READY)
+       ---------------------------------------------------------
+       Ayah dapat dengan mudah menambahkan hingga 1.000 kata
+       dengan menyalin format objek di bawah ini:
+       { word, phonetic, emoji, sentence, meaning, quizPrompt, options, answer, level }
+       ========================================================= */
+    const VOCAB_BANK = [
+      // ---------------- LEVEL 1: STARTER (24 words) ----------------
+      { level: 1, word: "apple", wordMeaning: "apel", phonetic: "e-pel", emoji: "🍎", sentence: "I eat a red apple.", meaning: "Aku makan sebuah apel merah.", quizPrompt: "I eat a red ___.", options: ["apple", "chair"], answer: "apple" },
+      { level: 1, word: "book", wordMeaning: "buku", phonetic: "buk", emoji: "📚", sentence: "Open your book, please.", meaning: "Tolong buka bukumu.", quizPrompt: "Open your ___, please.", options: ["book", "milk"], answer: "book" },
+      { level: 1, word: "chair", wordMeaning: "kursi", phonetic: "cer", emoji: "🪑", sentence: "Sit on the chair.", meaning: "Duduk di atas kursi.", quizPrompt: "Sit on the ___.", options: ["chair", "sun"], answer: "chair" },
+      { level: 1, word: "water", wordMeaning: "air", phonetic: "wo-ter", emoji: "💧", sentence: "I drink clean water.", meaning: "Aku minum air bersih.", quizPrompt: "I drink clean ___.", options: ["water", "door"], answer: "water" },
+      { level: 1, word: "smile", wordMeaning: "senyum", phonetic: "smail", emoji: "😊", sentence: "Give me a big smile.", meaning: "Berikan aku senyum yang lebar.", quizPrompt: "Give me a big ___.", options: ["smile", "bed"], answer: "smile" },
+      { level: 1, word: "sleep", wordMeaning: "tidur", phonetic: "slip", emoji: "😴", sentence: "It is time to sleep.", meaning: "Waktunya untuk tidur.", quizPrompt: "It is time to ___.", options: ["sleep", "jump"], answer: "sleep" },
+      { level: 1, word: "jump", wordMeaning: "melompat", phonetic: "jamp", emoji: "🦘", sentence: "The frog can jump high.", meaning: "Katak itu bisa melompat tinggi.", quizPrompt: "The frog can ___ high.", options: ["jump", "read"], answer: "jump" },
+      { level: 1, word: "happy", wordMeaning: "senang", phonetic: "he-pi", emoji: "😄", sentence: "I am very happy today.", meaning: "Aku sangat senang hari ini.", quizPrompt: "I am very ___ today.", options: ["happy", "spoon"], answer: "happy" },
+      { level: 1, word: "house", wordMeaning: "rumah", phonetic: "haus", emoji: "🏠", sentence: "Our house is cozy.", meaning: "Rumah kita nyaman.", quizPrompt: "Our ___ is cozy.", options: ["house", "hat"], answer: "house" },
+      { level: 1, word: "milk", wordMeaning: "susu", phonetic: "milk", emoji: "🥛", sentence: "She likes warm milk.", meaning: "Dia suka susu hangat.", quizPrompt: "She likes warm ___.", options: ["milk", "shoe"], answer: "milk" },
+      { level: 1, word: "cat", wordMeaning: "kucing", phonetic: "ket", emoji: "🐱", sentence: "The cute cat sleeps.", meaning: "Kucing lucu itu tidur.", quizPrompt: "The cute ___ sleeps.", options: ["cat", "pen"], answer: "cat" },
+      { level: 1, word: "sun", wordMeaning: "matahari", phonetic: "san", emoji: "☀️", sentence: "The sun is bright.", meaning: "Mataharinya terang.", quizPrompt: "The ___ is bright.", options: ["sun", "bag"], answer: "sun" },
+      { level: 1, word: "bag", wordMeaning: "tas", phonetic: "beg", emoji: "🎒", sentence: "My school bag is blue.", meaning: "Tas sekolahku berwarna biru.", quizPrompt: "My school ___ is blue.", options: ["bag", "fish"], answer: "bag" },
+      { level: 1, word: "door", wordMeaning: "pintu", phonetic: "dor", emoji: "🚪", sentence: "Please close the door.", meaning: "Tolong tutup pintunya.", quizPrompt: "Please close the ___.", options: ["door", "bread"], answer: "door" },
+      { level: 1, word: "bread", wordMeaning: "roti", phonetic: "bred", emoji: "🍞", sentence: "We eat bread for breakfast.", meaning: "Kami makan roti untuk sarapan.", quizPrompt: "We eat ___ for breakfast.", options: ["bread", "clock"], answer: "bread" },
+      { level: 1, word: "wash", wordMeaning: "mencuci", phonetic: "wosy", emoji: "🧼", sentence: "Wash your hands first.", meaning: "Cuci tanganmu dulu.", quizPrompt: "___ your hands first.", options: ["Wash", "Fly"], answer: "Wash" },
+      { level: 1, word: "read", wordMeaning: "membaca", phonetic: "rid", emoji: "📖", sentence: "I read a fun story.", meaning: "Aku membaca cerita seru.", quizPrompt: "I ___ a fun story.", options: ["read", "run"], answer: "read" },
+      { level: 1, word: "play", wordMeaning: "bermain", phonetic: "plei", emoji: "🧸", sentence: "Let us play together.", meaning: "Ayo kita bermain bersama.", quizPrompt: "Let us ___ together.", options: ["play", "cup"], answer: "play" },
+      { level: 1, word: "bird", wordMeaning: "burung", phonetic: "berd", emoji: "🐦", sentence: "The bird can sing.", meaning: "Burung itu bisa bernyanyi.", quizPrompt: "The ___ can sing.", options: ["bird", "desk"], answer: "bird" },
+      { level: 1, word: "shoe", wordMeaning: "sepatu", phonetic: "syu", emoji: "👟", sentence: "Put on your shoe.", meaning: "Pakai sepatumu.", quizPrompt: "Put on your ___.", options: ["shoe", "rain"], answer: "shoe" },
+      { level: 1, word: "rain", wordMeaning: "hujan", phonetic: "rein", emoji: "🌧️", sentence: "I hear the soft rain.", meaning: "Aku mendengar hujan yang pelan.", quizPrompt: "I hear the soft ___.", options: ["rain", "toy"], answer: "rain" },
+      { level: 1, word: "tree", wordMeaning: "pohon", phonetic: "tri", emoji: "🌳", sentence: "That tree is tall.", meaning: "Pohon itu tinggi.", quizPrompt: "That ___ is tall.", options: ["tree", "hat"], answer: "tree" },
+      { level: 1, word: "help", wordMeaning: "membantu", phonetic: "help", emoji: "🤝", sentence: "I help my mom.", meaning: "Aku membantu ibuku.", quizPrompt: "I ___ my mom.", options: ["help", "cake"], answer: "help" },
+      { level: 1, word: "love", wordMeaning: "menyayangi", phonetic: "lav", emoji: "❤️", sentence: "I love my family.", meaning: "Aku sayang keluargaku.", quizPrompt: "I ___ my family.", options: ["love", "box"], answer: "love" },
+
+      // ---------------- LEVEL 2: EXPLORER (24 words) ----------------
+      { level: 2, word: "share", wordMeaning: "berbagi", phonetic: "syer", emoji: "🤲", sentence: "I share my toys with my friend.", meaning: "Aku berbagi mainan dengan temanku.", quizPrompt: "I ___ my toys with my friend.", options: ["share", "hungry"], answer: "share" },
+      { level: 2, word: "borrow", wordMeaning: "meminjam", phonetic: "bo-rou", emoji: "✏️", sentence: "Can I borrow your pencil?", meaning: "Boleh aku pinjam pensilmu?", quizPrompt: "Can I ___ your pencil?", options: ["borrow", "sleepy"], answer: "borrow" },
+      { level: 2, word: "tidy", wordMeaning: "merapikan", phonetic: "tai-di", emoji: "🧹", sentence: "Please tidy your desk.", meaning: "Tolong rapikan mejamu.", quizPrompt: "Please ___ your desk.", options: ["tidy", "thirsty"], answer: "tidy" },
+      { level: 2, word: "hungry", wordMeaning: "lapar", phonetic: "hang-gri", emoji: "🍽️", sentence: "I am hungry after school.", meaning: "Aku lapar setelah pulang sekolah.", quizPrompt: "I am ___ after school.", options: ["hungry", "behind"], answer: "hungry" },
+      { level: 2, word: "thirsty", wordMeaning: "haus", phonetic: "ther-sti", emoji: "🥤", sentence: "She is thirsty, so she drinks water.", meaning: "Dia haus, jadi dia minum air.", quizPrompt: "She is ___, so she drinks water.", options: ["thirsty", "brave"], answer: "thirsty" },
+      { level: 2, word: "brave", wordMeaning: "berani", phonetic: "breif", emoji: "🦁", sentence: "Kirania is brave in the dark.", meaning: "Kirania berani di tempat gelap.", quizPrompt: "Kirania is ___ in the dark.", options: ["brave", "pencil"], answer: "brave" },
+      { level: 2, word: "kind", wordMeaning: "baik hati", phonetic: "kain", emoji: "💖", sentence: "Be kind to animals.", meaning: "Bersikaplah baik kepada hewan.", quizPrompt: "Be ___ to animals.", options: ["kind", "noisy"], answer: "kind" },
+      { level: 2, word: "forget", wordMeaning: "lupa", phonetic: "fer-get", emoji: "🤔", sentence: "Do not forget your bottle.", meaning: "Jangan lupakan botol minummu.", quizPrompt: "Do not ___ your bottle.", options: ["forget", "bottle"], answer: "forget" },
+      { level: 2, word: "excited", wordMeaning: "bersemangat", phonetic: "ik-sai-tid", emoji: "🤩", sentence: "We are excited for Sunday.", meaning: "Kami bersemangat untuk hari Minggu.", quizPrompt: "We are ___ for Sunday.", options: ["excited", "heavy"], answer: "excited" },
+      { level: 2, word: "listen", wordMeaning: "mendengarkan", phonetic: "li-sen", emoji: "👂", sentence: "Listen to the teacher.", meaning: "Dengarkan bu/pak guru.", quizPrompt: "___ to the teacher.", options: ["Listen", "Throw"], answer: "Listen" },
+      { level: 2, word: "behind", wordMeaning: "di belakang", phonetic: "bi-haind", emoji: "🙈", sentence: "The ball is behind the chair.", meaning: "Bolanya ada di belakang kursi.", quizPrompt: "The ball is ___ the chair.", options: ["behind", "sweet"], answer: "behind" },
+      { level: 2, word: "clean", wordMeaning: "bersih", phonetic: "klin", emoji: "✨", sentence: "Keep your bedroom clean.", meaning: "Jaga kamar tidurmu tetap bersih.", quizPrompt: "Keep your bedroom ___.", options: ["clean", "loud"], answer: "clean" },
+      { level: 2, word: "morning", wordMeaning: "pagi", phonetic: "mor-ning", emoji: "🌅", sentence: "Good morning, Dad!", meaning: "Selamat pagi, Ayah!", quizPrompt: "Good ___, Dad!", options: ["morning", "eraser"], answer: "morning" },
+      { level: 2, word: "friend", wordMeaning: "teman", phonetic: "frend", emoji: "🧑‍🤝‍🧑", sentence: "Siti is my best friend.", meaning: "Siti adalah sahabatku.", quizPrompt: "Siti is my best ___.", options: ["friend", "yellow"], answer: "friend" },
+      { level: 2, word: "sleepy", wordMeaning: "mengantuk", phonetic: "sli-pi", emoji: "🥱", sentence: "The baby looks sleepy.", meaning: "Bayi itu terlihat mengantuk.", quizPrompt: "The baby looks ___.", options: ["sleepy", "fast"], answer: "sleepy" },
+      { level: 2, word: "careful", wordMeaning: "hati-hati", phonetic: "ker-ful", emoji: "⚠️", sentence: "Be careful on the stairs.", meaning: "Hati-hati di tangga.", quizPrompt: "Be ___ on the stairs.", options: ["careful", "funny"], answer: "careful" },
+      { level: 2, word: "quiet", wordMeaning: "tenang", phonetic: "kwai-et", emoji: "🤫", sentence: "Please be quiet in the library.", meaning: "Tolong tenang di perpustakaan.", quizPrompt: "Please be ___ in the library.", options: ["quiet", "tall"], answer: "quiet" },
+      { level: 2, word: "strong", wordMeaning: "kuat", phonetic: "strong", emoji: "💪", sentence: "Eat vegetables to be strong.", meaning: "Makan sayur agar kuat.", quizPrompt: "Eat vegetables to be ___.", options: ["strong", "late"], answer: "strong" },
+      { level: 2, word: "draw", wordMeaning: "menggambar", phonetic: "dro", emoji: "🎨", sentence: "I like to draw flowers.", meaning: "Aku suka menggambar bunga.", quizPrompt: "I like to ___ flowers.", options: ["draw", "wait"], answer: "draw" },
+      { level: 2, word: "eraser", wordMeaning: "penghapus", phonetic: "i-rei-zer", emoji: "🧽", sentence: "May I use this eraser?", meaning: "Boleh aku pakai penghapus ini?", quizPrompt: "May I use this ___?", options: ["eraser", "cloudy"], answer: "eraser" },
+      { level: 2, word: "smile", wordMeaning: "senyum", phonetic: "smail", emoji: "😁", sentence: "Your smile makes me happy.", meaning: "Senyummu membuatku senang.", quizPrompt: "Your ___ makes me happy.", options: ["smile", "cold"], answer: "smile" },
+      { level: 2, word: "ready", wordMeaning: "siap", phonetic: "re-di", emoji: "🏁", sentence: "Are you ready to go?", meaning: "Apakah kamu siap berangkat?", quizPrompt: "Are you ___ to go?", options: ["ready", "round"], answer: "ready" },
+      { level: 2, word: "laugh", wordMeaning: "tertawa", phonetic: "laf", emoji: "😂", sentence: "The funny joke makes us laugh.", meaning: "Lelucon itu membuat kami tertawa.", quizPrompt: "The funny joke makes us ___.", options: ["laugh", "climb"], answer: "laugh" },
+      { level: 2, word: "bottle", wordMeaning: "botol", phonetic: "bo-tel", emoji: "🧴", sentence: "Bring your water bottle.", meaning: "Bawa botol minummu.", quizPrompt: "Bring your water ___.", options: ["bottle", "quiet"], answer: "bottle" },
+
+      // ---------------- LEVEL 3: BUILDER (24 words) ----------------
+      { level: 3, word: "remember", wordMeaning: "ingat", phonetic: "ri-mem-ber", emoji: "🧠", sentence: "I remember our fun trip.", meaning: "Aku ingat perjalanan seru kita.", quizPrompt: "I ___ our fun trip.", options: ["remember", "borrow"], answer: "remember" },
+      { level: 3, word: "practice", wordMeaning: "berlatih", phonetic: "prek-tis", emoji: "🎯", sentence: "We practice English every day.", meaning: "Kami berlatih bahasa Inggris setiap hari.", quizPrompt: "We ___ English every day.", options: ["practice", "sleepy"], answer: "practice" },
+      { level: 3, word: "neighbor", wordMeaning: "tetangga", phonetic: "nei-ber", emoji: "🏡", sentence: "Our neighbor is very friendly.", meaning: "Tetangga kita sangat ramah.", quizPrompt: "Our ___ is very friendly.", options: ["neighbor", "thirsty"], answer: "neighbor" },
+      { level: 3, word: "journey", wordMeaning: "perjalanan", phonetic: "jer-ni", emoji: "🚌", sentence: "The journey to Malang is fun.", meaning: "Perjalanan ke Malang menyenangkan.", quizPrompt: "The ___ to Malang is fun.", options: ["journey", "pillow"], answer: "journey" },
+      { level: 3, word: "weather", wordMeaning: "cuaca", phonetic: "we-dher", emoji: "🌤️", sentence: "The weather is sunny today.", meaning: "Cuacanya cerah hari ini.", quizPrompt: "The ___ is sunny today.", options: ["weather", "kitchen"], answer: "weather" },
+      { level: 3, word: "kitchen", wordMeaning: "dapur", phonetic: "ki-cen", emoji: "🍳", sentence: "Mom cooks in the kitchen.", meaning: "Ibu memasak di dapur.", quizPrompt: "Mom cooks in the ___.", options: ["kitchen", "garden"], answer: "kitchen" },
+      { level: 3, word: "garden", wordMeaning: "taman", phonetic: "gar-den", emoji: "🌻", sentence: "We plant roses in the garden.", meaning: "Kami menanam mawar di taman.", quizPrompt: "We plant roses in the ___.", options: ["garden", "window"], answer: "garden" },
+      { level: 3, word: "honest", wordMeaning: "jujur", phonetic: "o-nest", emoji: "😇", sentence: "Always be honest to parents.", meaning: "Selalu jujur kepada orang tua.", quizPrompt: "Always be ___ to parents.", options: ["honest", "heavy"], answer: "honest" },
+      { level: 3, word: "library", wordMeaning: "perpustakaan", phonetic: "lai-bre-ri", emoji: "🏛️", sentence: "I read books at the library.", meaning: "Aku membaca buku di perpustakaan.", quizPrompt: "I read books at the ___.", options: ["library", "bakery"], answer: "library" },
+      { level: 3, word: "holiday", wordMeaning: "liburan", phonetic: "ho-li-dei", emoji: "🏖️", sentence: "We visit grandma on holiday.", meaning: "Kami mengunjungi nenek saat liburan.", quizPrompt: "We visit grandma on ___.", options: ["holiday", "uniform"], answer: "holiday" },
+      { level: 3, word: "finish", wordMeaning: "menyelesaikan", phonetic: "fi-nisy", emoji: "✅", sentence: "Finish your homework first.", meaning: "Selesaikan PR-mu terlebih dulu.", quizPrompt: "___ your homework first.", options: ["Finish", "Forget"], answer: "Finish" },
+      { level: 3, word: "invite", wordMeaning: "mengundang", phonetic: "in-vait", emoji: "💌", sentence: "Let us invite our cousins.", meaning: "Ayo kita undang sepupu kita.", quizPrompt: "Let us ___ our cousins.", options: ["invite", "paint"], answer: "invite" },
+      { level: 3, word: "healthy", wordMeaning: "sehat", phonetic: "hel-thi", emoji: "🥗", sentence: "Fruits make our body healthy.", meaning: "Buah-buahan membuat tubuh kita sehat.", quizPrompt: "Fruits make our body ___.", options: ["healthy", "broken"], answer: "healthy" },
+      { level: 3, word: "question", wordMeaning: "pertanyaan", phonetic: "kwes-cen", emoji: "❓", sentence: "Raise your hand for a question.", meaning: "Angkat tanganmu untuk bertanya.", quizPrompt: "Raise your hand for a ___.", options: ["question", "blanket"], answer: "question" },
+      { level: 3, word: "answer", wordMeaning: "jawaban", phonetic: "en-ser", emoji: "💡", sentence: "She knows the right answer.", meaning: "Dia tahu jawaban yang benar.", quizPrompt: "She knows the right ___.", options: ["answer", "pocket"], answer: "answer" },
+      { level: 3, word: "climb", wordMeaning: "memanjat", phonetic: "klaim", emoji: "🧗", sentence: "Do not climb that wet wall.", meaning: "Jangan memanjat tembok basah itu.", quizPrompt: "Do not ___ that wet wall.", options: ["climb", "count"], answer: "climb" },
+      { level: 3, word: "collect", wordMeaning: "mengoleksi", phonetic: "ko-lekt", emoji: "🧩", sentence: "I collect cute stickers.", meaning: "Aku mengoleksi stiker lucu.", quizPrompt: "I ___ cute stickers.", options: ["collect", "whisper"], answer: "collect" },
+      { level: 3, word: "prepare", wordMeaning: "menyiapkan", phonetic: "pri-per", emoji: "📝", sentence: "Prepare your books tonight.", meaning: "Siapkan bukumu malam ini.", quizPrompt: "___ your books tonight.", options: ["Prepare", "Drop"], answer: "Prepare" },
+      { level: 3, word: "surprise", wordMeaning: "kejutan", phonetic: "ser-praiz", emoji: "🎁", sentence: "Dad has a nice surprise.", meaning: "Ayah punya kejutan yang bagus.", quizPrompt: "Dad has a nice ___.", options: ["surprise", "umbrella"], answer: "surprise" },
+      { level: 3, word: "weekend", wordMeaning: "akhir pekan", phonetic: "wik-end", emoji: "🗓️", sentence: "We cycle on the weekend.", meaning: "Kami bersepeda saat akhir pekan.", quizPrompt: "We cycle on the ___.", options: ["weekend", "morning"], answer: "weekend" },
+      { level: 3, word: "umbrella", wordMeaning: "payung", phonetic: "am-bre-la", emoji: "☂️", sentence: "Take an umbrella when it rains.", meaning: "Bawa payung saat hujan.", quizPrompt: "Take an ___ when it rains.", options: ["umbrella", "eraser"], answer: "umbrella" },
+      { level: 3, word: "follow", wordMeaning: "mengikuti", phonetic: "fo-lou", emoji: "👣", sentence: "Follow the yellow line.", meaning: "Ikuti garis berwarna kuning.", quizPrompt: "___ the yellow line.", options: ["Follow", "Break"], answer: "Follow" },
+      { level: 3, word: "clever", wordMeaning: "pintar", phonetic: "kle-ver", emoji: "🦉", sentence: "That owl looks very clever.", meaning: "Burung hantu itu terlihat sangat pintar.", quizPrompt: "That owl looks very ___.", options: ["clever", "sleepy"], answer: "clever" },
+      { level: 3, word: "together", wordMeaning: "bersama", phonetic: "tu-ge-dher", emoji: "👨‍👩‍👧", sentence: "We clean the room together.", meaning: "Kami membersihkan kamar bersama.", quizPrompt: "We clean the room ___.", options: ["together", "outside"], answer: "together" },
+
+      // ---------------- LEVEL 4: CHAMPION (24 words) ----------------
+      { level: 4, word: "curious", wordMeaning: "penasaran", phonetic: "kyu-ri-es", emoji: "🔍", sentence: "She is curious about stars.", meaning: "Dia penasaran tentang bintang.", quizPrompt: "She is ___ about stars.", options: ["curious", "careless"], answer: "curious" },
+      { level: 4, word: "decide", wordMeaning: "memutuskan", phonetic: "di-said", emoji: "⚖️", sentence: "Let us decide which game to play.", meaning: "Ayo putuskan game mana yang dimainkan.", quizPrompt: "Let us ___ which game to play.", options: ["decide", "borrow"], answer: "decide" },
+      { level: 4, word: "polite", wordMeaning: "sopan", phonetic: "po-lait", emoji: "🙏", sentence: "Saying thank you is polite.", meaning: "Mengucapkan terima kasih itu sopan.", quizPrompt: "Saying thank you is ___.", options: ["polite", "noisy"], answer: "polite" },
+      { level: 4, word: "celebrate", wordMeaning: "merayakan", phonetic: "se-le-breit", emoji: "🎉", sentence: "We celebrate her birthday.", meaning: "Kami merayakan ulang tahunnya.", quizPrompt: "We ___ her birthday.", options: ["celebrate", "forget"], answer: "celebrate" },
+      { level: 4, word: "protect", wordMeaning: "melindungi", phonetic: "pro-tekt", emoji: "🛡️", sentence: "We must protect our nature.", meaning: "Kita harus melindungi alam kita.", quizPrompt: "We must ___ our nature.", options: ["protect", "drop"], answer: "protect" },
+      { level: 4, word: "patient", wordMeaning: "sabar", phonetic: "pei-syent", emoji: "⏳", sentence: "Please be patient in the line.", meaning: "Tolong sabar saat mengantre.", quizPrompt: "Please be ___ in the line.", options: ["patient", "angry"], answer: "patient" },
+      { level: 4, word: "improve", wordMeaning: "meningkatkan", phonetic: "im-pruv", emoji: "📈", sentence: "Daily reading can improve skills.", meaning: "Membaca harian meningkatkan kemampuan.", quizPrompt: "Daily reading can ___ skills.", options: ["improve", "hide"], answer: "improve" },
+      { level: 4, word: "grateful", wordMeaning: "bersyukur", phonetic: "greit-ful", emoji: "🌷", sentence: "I am grateful for your help.", meaning: "Aku bersyukur atas bantuanmu.", quizPrompt: "I am ___ for your help.", options: ["grateful", "sleepy"], answer: "grateful" },
+      { level: 4, word: "discover", wordMeaning: "menemukan", phonetic: "dis-ka-ver", emoji: "🗺️", sentence: "We discover new words today.", meaning: "Kami menemukan kata-kata baru hari ini.", quizPrompt: "We ___ new words today.", options: ["discover", "spill"], answer: "discover" },
+      { level: 4, word: "promise", wordMeaning: "berjanji", phonetic: "pro-mis", emoji: "🤙", sentence: "I promise to do my best.", meaning: "Aku berjanji melakukan yang terbaik.", quizPrompt: "I ___ to do my best.", options: ["promise", "forget"], answer: "promise" },
+      { level: 4, word: "confident", wordMeaning: "percaya diri", phonetic: "kon-fi-dent", emoji: "🌟", sentence: "Speak loud and feel confident.", meaning: "Bicara lantang dan merasa percaya diri.", quizPrompt: "Speak loud and feel ___.", options: ["confident", "tired"], answer: "confident" },
+      { level: 4, word: "adventure", wordMeaning: "petualangan", phonetic: "ed-ven-cer", emoji: "🧭", sentence: "Learning is a great adventure.", meaning: "Belajar adalah petualangan yang hebat.", quizPrompt: "Learning is a great ___.", options: ["adventure", "napkin"], answer: "adventure" },
+      { level: 4, word: "creative", wordMeaning: "kreatif", phonetic: "kri-ei-tiv", emoji: "🖌️", sentence: "Your drawing is very creative.", meaning: "Gambarmu sangat kreatif.", quizPrompt: "Your drawing is very ___.", options: ["creative", "empty"], answer: "creative" },
+      { level: 4, word: "helpful", wordMeaning: "suka membantu", phonetic: "help-ful", emoji: "🤗", sentence: "Thank you for being helpful.", meaning: "Terima kasih sudah mau membantu.", quizPrompt: "Thank you for being ___.", options: ["helpful", "late"], answer: "helpful" },
+      { level: 4, word: "respect", wordMeaning: "menghormati", phonetic: "ri-spekt", emoji: "🙇", sentence: "Always respect older people.", meaning: "Selalu hormati orang yang lebih tua.", quizPrompt: "Always ___ older people.", options: ["respect", "shout"], answer: "respect" },
+      { level: 4, word: "important", wordMeaning: "penting", phonetic: "im-por-tent", emoji: "📌", sentence: "Breakfast is very important.", meaning: "Sarapan itu sangat penting.", quizPrompt: "Breakfast is very ___.", options: ["important", "silly"], answer: "important" },
+      { level: 4, word: "delicious", wordMeaning: "lezat", phonetic: "di-li-syes", emoji: "🍜", sentence: "This soup tastes delicious.", meaning: "Sup ini rasanya lezat.", quizPrompt: "This soup tastes ___.", options: ["delicious", "noisy"], answer: "delicious" },
+      { level: 4, word: "encourage", wordMeaning: "menyemangati", phonetic: "en-ka-rij", emoji: "📣", sentence: "Parents encourage us to try.", meaning: "Orang tua menyemangati kita mencoba.", quizPrompt: "Parents ___ us to try.", options: ["encourage", "stop"], answer: "encourage" },
+      { level: 4, word: "exercise", wordMeaning: "olahraga", phonetic: "ek-ser-saiz", emoji: "🏃", sentence: "Morning exercise keeps us fit.", meaning: "Olahraga pagi membuat kita bugar.", quizPrompt: "Morning ___ keeps us fit.", options: ["exercise", "homework"], answer: "exercise" },
+      { level: 4, word: "describe", wordMeaning: "menjelaskan", phonetic: "dis-kraib", emoji: "💬", sentence: "Can you describe your pet?", meaning: "Bisakah kamu menceritakan peliharaanmu?", quizPrompt: "Can you ___ your pet?", options: ["describe", "close"], answer: "describe" },
+      { level: 4, word: "imagine", wordMeaning: "membayangkan", phonetic: "i-me-jin", emoji: "☁️", sentence: "Imagine flying like a bird.", meaning: "Bayangkan terbang seperti burung.", quizPrompt: "___ flying like a bird.", options: ["Imagine", "Drop"], answer: "Imagine" },
+      { level: 4, word: "proud", wordMeaning: "bangga", phonetic: "praud", emoji: "🏅", sentence: "Dad is proud of Kirania.", meaning: "Ayah bangga pada Kirania.", quizPrompt: "Dad is ___ of Kirania.", options: ["proud", "lost"], answer: "proud" },
+      { level: 4, word: "recycle", wordMeaning: "daur ulang", phonetic: "ri-sai-kel", emoji: "♻️", sentence: "We recycle plastic bottles.", meaning: "Kami mendaur ulang botol plastik.", quizPrompt: "We ___ plastic bottles.", options: ["recycle", "waste"], answer: "recycle" },
+      { level: 4, word: "champion", wordMeaning: "juara", phonetic: "cem-pi-en", emoji: "🏆", sentence: "You are a vocab champion!", meaning: "Kamu adalah juara kosakata!", quizPrompt: "You are a vocab ___!", options: ["champion", "chair"], answer: "champion" }
+    ];
+
+    /* =========================================================
+       2. CONSTANTS & BOARD TOPOLOGY (5x5 ZIG-ZAG = 25 SQUARES)
+       ========================================================= */
+    const AVATARS = ["🦄", "🚀", "🐱", "🐼", "🌟", "🦁"];
+    const PLAYER_COLORS = ["#0284c7", "#059669", "#d97706", "#e11d48"];
+    const DEFAULT_NAMES = ["Kirania", "Ayah", "Tim A", "Tim B"];
+
+    // Ladders: from -> to (up)
+    const LADDERS = { 4: 12, 9: 18, 15: 22 };
+    // Snakes: from -> to (down)
+    const SNAKES = { 16: 7, 23: 14, 11: 3 };
+    // Star Squares: "Act It Out" charades challenge
+    const STAR_SQUARES = new Set([6, 13, 20]);
+
+    const STORAGE_KEY = "kirania_vocab_snakes_ladders_v1";
+
+    /* =========================================================
+       3. APP STATE
+       ========================================================= */
+    let state = {
+      mode: "solo",           // "solo" | "vs"
+      playerCount: 2,         // used when mode === "vs"
+      selectedLevel: 1,
+      playersConfig: [
+        { name: "Kirania", avatar: "🦄" },
+        { name: "Ayah", avatar: "🚀" },
+        { name: "Tim A", avatar: "🐱" },
+        { name: "Tim B", avatar: "🐼" }
+      ],
+      masteredWords: [],
+      reviewWords: []
+    };
+
+    // Active game session variables
+    let activePlayers = [];
+    let currentTurn = 0;
+    let boardWords = {};      // square (2..24) -> vocab object
+    let isRolling = false;
+    let sessionHistory = [];  // vocab objects seen this session
+    let currentModalCtx = null;
+
+    /* =========================================================
+       4. PERSISTENCE (localStorage)
+       ========================================================= */
+    function loadSavedData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.mode) state.mode = parsed.mode;
+        if (parsed.playerCount) state.playerCount = parsed.playerCount;
+        if (parsed.selectedLevel) state.selectedLevel = parsed.selectedLevel;
+        if (Array.isArray(parsed.playersConfig) && parsed.playersConfig.length === 4) {
+          state.playersConfig = parsed.playersConfig;
+        }
+        if (Array.isArray(parsed.masteredWords)) state.masteredWords = parsed.masteredWords;
+        if (Array.isArray(parsed.reviewWords)) state.reviewWords = parsed.reviewWords;
+      } catch (e) {
+        console.warn("Could not load localStorage:", e);
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Could not save localStorage:", e);
+      }
+    }
+
+    /* =========================================================
+       5. HELPER UTILITIES
+       ========================================================= */
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getLevelName(lvl) {
+      return { 1: "Starter", 2: "Explorer", 3: "Builder", 4: "Champion" }[lvl] || "Starter";
+    }
+
+    function switchScreen(screenId) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(screenId).classList.add("active");
+      document.getElementById("btnBackSetup").style.display = screenId === "setupScreen" ? "none" : "inline-flex";
+    }
+
+    /* =========================================================
+       6. OFFLINE AUDIO PRONUNCIATION (WEB SPEECH API)
+       ========================================================= */
+    function speakText(text, rate = 1.0) {
+      const note = document.getElementById("speechFallbackNote");
+      if (!("speechSynthesis" in window)) {
+        if (note) note.style.display = "block";
+        showToast("Audio tidak didukung di browser ini.");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = rate;
+        utter.pitch = 1.02;
+
+        // Pick an English voice if available offline
+        const voices = window.speechSynthesis.getVoices();
+        const enVoice = voices.find(v => v.lang && v.lang.startsWith("en-US")) ||
+                        voices.find(v => v.lang && v.lang.startsWith("en"));
+        if (enVoice) utter.voice = enVoice;
+
+        window.speechSynthesis.speak(utter);
+        if (note) note.style.display = "none";
+      } catch (e) {
+        if (note) note.style.display = "block";
+        showToast("Gagal memutar suara.");
+      }
+    }
+
+    /* =========================================================
+       6B. PRONUNCIATION CHECKER (WEB SPEECH RECOGNITION)
+       ========================================================= */
+    let activeRecognition = null;
+
+    function resetMicUI() {
+      const btn = document.getElementById("btnMicCheck");
+      const status = document.getElementById("micStatus");
+      const transcript = document.getElementById("micTranscript");
+      if (btn) {
+        btn.classList.remove("listening");
+        btn.textContent = "🎤 Cek Pengucapan (Ucapkan Kata)";
+      }
+      if (status) {
+        status.style.color = "#166534";
+        status.textContent = "Tekan tombol lalu ucapkan kata di atas dalam bahasa Inggris.";
+      }
+      if (transcript) transcript.textContent = "";
+    }
+
+    function stopMicCheck() {
+      if (activeRecognition) {
+        try { activeRecognition.stop(); } catch (e) {}
+        activeRecognition = null;
+      }
+      const btn = document.getElementById("btnMicCheck");
+      if (btn) {
+        btn.classList.remove("listening");
+        btn.textContent = "🎤 Cek Pengucapan (Ucapkan Kata)";
+      }
+    }
+
+    function normalizeSpeechText(str) {
+      return (str || "").toLowerCase().replace(/[^a-z0-9\s]/g, "").trim();
+    }
+
+    function startMicCheck() {
+      if (!currentModalCtx) return;
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const btn = document.getElementById("btnMicCheck");
+      const status = document.getElementById("micStatus");
+      const transcriptEl = document.getElementById("micTranscript");
+
+      if (!SpeechRec) {
+        status.style.color = "#b45309";
+        status.textContent = "Browser ini belum mendukung pengecekan mic. Gunakan tombol audio di atas ya!";
+        return;
+      }
+
+      if (activeRecognition) {
+        stopMicCheck();
+        return;
+      }
+
+      const targetWord = normalizeSpeechText(currentModalCtx.vocab.word);
+      const rec = new SpeechRec();
+      rec.lang = "en-US";
+      rec.interimResults = false;
+      rec.maxAlternatives = 3;
+      activeRecognition = rec;
+
+      btn.classList.add("listening");
+      btn.textContent = "🛑 Mendengarkan... (Ketuk untuk Stop)";
+      status.style.color = "#be123c";
+      status.textContent = `Silakan ucapkan: "${currentModalCtx.vocab.word}"`;
+      transcriptEl.textContent = "";
+
+      rec.onresult = (event) => {
+        const results = Array.from(event.results[0]);
+        const spokenList = results.map(r => normalizeSpeechText(r.transcript));
+        const bestHeard = results[0]?.transcript || "";
+        transcriptEl.textContent = `Terdengar: "${bestHeard}"`;
+
+        const isMatch = spokenList.some(t =>
+          t === targetWord || t.includes(targetWord)
+        );
+
+        if (isMatch) {
+          status.style.color = "#059669";
+          status.textContent = "🎉 Mantap! Pengucapanmu tepat sekali!";
+          showToast("Pengucapan tepat! 🌟");
+        } else {
+          status.style.color = "#d97706";
+          status.textContent = `Hampir tepat! Coba ulangi "${currentModalCtx.vocab.word}" (cara baca: ${currentModalCtx.vocab.phonetic}).`;
+        }
+      };
+
+      rec.onerror = (event) => {
+        status.style.color = "#b45309";
+        if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+          status.textContent = "Izin mikrofon ditolak. Aktifkan izin mic di browser ya.";
+        } else if (event.error === "no-speech") {
+          status.textContent = "Suara belum terdengar. Coba lebih dekat ke mic ya!";
+        } else {
+          status.textContent = "Pengecekan mic butuh koneksi/izin browser. Tetap bisa latihan dengar ya!";
+        }
+      };
+
+      rec.onend = () => {
+        activeRecognition = null;
+        btn.classList.remove("listening");
+        btn.textContent = "🎤 Cek Pengucapan (Ucapkan Kata)";
+      };
+
+      try {
+        rec.start();
+      } catch (e) {
+        activeRecognition = null;
+        btn.classList.remove("listening");
+        btn.textContent = "🎤 Cek Pengucapan (Ucapkan Kata)";
+        status.style.color = "#b45309";
+        status.textContent = "Tidak bisa membuka mic saat ini.";
+      }
+    }
+
+    /* =========================================================
+       7. SETUP SCREEN RENDERING
+       ========================================================= */
+    function renderSetupUI() {
+      // Mode buttons
+      document.getElementById("modeSoloBtn").classList.toggle("selected", state.mode === "solo");
+      document.getElementById("modeTeamBtn").classList.toggle("selected", state.mode === "vs");
+      document.getElementById("playerCountRow").style.display = state.mode === "vs" ? "flex" : "none";
+
+      document.querySelectorAll(".count-pill").forEach(btn => {
+        btn.classList.toggle("selected", Number(btn.dataset.count) === state.playerCount);
+      });
+
+      // Level cards
+      document.querySelectorAll(".level-card").forEach(card => {
+        card.classList.toggle("selected", Number(card.dataset.level) === state.selectedLevel);
+      });
+
+      document.getElementById("headerSubtitle").textContent =
+        `Level ${state.selectedLevel}: ${getLevelName(state.selectedLevel)} • 100% Offline`;
+
+      // Player config rows
+      const count = state.mode === "solo" ? 1 : state.playerCount;
+      const container = document.getElementById("playersConfig");
+      container.innerHTML = "";
+
+      for (let i = 0; i < count; i++) {
+        const cfg = state.playersConfig[i];
+        const row = document.createElement("div");
+        row.className = "player-row";
+        row.innerHTML = `
+          <div class="player-row-top">
+            <div class="player-badge" style="background:${PLAYER_COLORS[i]}">P${i + 1}</div>
+            <input
+              type="text"
+              class="player-input"
+              maxlength="18"
+              value="${cfg.name.replace(/"/g, "&quot;")}"
+              placeholder="${DEFAULT_NAMES[i]}"
+              data-idx="${i}"
+            />
+          </div>
+          <div class="avatar-picker" data-idx="${i}">
+            ${AVATARS.map(av => `
+              <button type="button" class="avatar-opt ${cfg.avatar === av ? "selected" : ""}" data-av="${av}" data-idx="${i}">${av}</button>
+            `).join("")}
+          </div>
+        `;
+        container.appendChild(row);
+      }
+
+      // Bind name inputs
+      container.querySelectorAll(".player-input").forEach(input => {
+        input.addEventListener("input", (e) => {
+          const idx = Number(e.target.dataset.idx);
+          state.playersConfig[idx].name = e.target.value;
+          saveData();
+        });
+      });
+
+      // Bind avatar pickers
+      container.querySelectorAll(".avatar-opt").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const idx = Number(e.currentTarget.dataset.idx);
+          const av = e.currentTarget.dataset.av;
+          state.playersConfig[idx].avatar = av;
+          saveData();
+          renderSetupUI();
+        });
+      });
+    }
+
+    /* =========================================================
+       8. BOARD GENERATION (5x5 ZIG-ZAG + SVG LADDERS & SNAKES)
+       ========================================================= */
+    function getGridCoords(square) {
+      // square 1..25 -> { col: 0..4, row: 0..4 (0=top, 4=bottom) }
+      const zeroIdx = square - 1;
+      const rowFromBottom = Math.floor(zeroIdx / 5);
+      const colInRow = zeroIdx % 5;
+      const col = (rowFromBottom % 2 === 0) ? colInRow : (4 - colInRow);
+      const row = 4 - rowFromBottom;
+      return { col, row };
+    }
+
+    function getSvgCenter(square) {
+      const { col, row } = getGridCoords(square);
+      return {
+        x: col * 100 + 50,
+        y: row * 100 + 50
+      };
+    }
+
+    function assignBoardWords() {
+      const pool = VOCAB_BANK.filter(v => v.level === state.selectedLevel);
+      const shuffled = shuffle(pool);
+      boardWords = {};
+      let i = 0;
+      for (let sq = 2; sq <= 24; sq++) {
+        boardWords[sq] = shuffled[i % shuffled.length];
+        i++;
+      }
+    }
+
+    function drawSnakesAndLaddersSvg() {
+      const svg = document.getElementById("boardSvg");
+      let markup = "";
+
+      // Draw Ladders
+      Object.entries(LADDERS).forEach(([fromStr, toStr]) => {
+        const p1 = getSvgCenter(Number(fromStr));
+        const p2 = getSvgCenter(Number(toStr));
+        const dx = p2.x - p1.x;
+        const dy = p2.y - p1.y;
+        const len = Math.hypot(dx, dy);
+        const nx = (-dy / len) * 9;
+        const ny = (dx / len) * 9;
+
+        // Rails
+        markup += `<line x1="${p1.x + nx}" y1="${p1.y + ny}" x2="${p2.x + nx}" y2="${p2.y + ny}" stroke="#059669" stroke-width="6" stroke-linecap="round" opacity="0.88" />`;
+        markup += `<line x1="${p1.x - nx}" y1="${p1.y - ny}" x2="${p2.x - nx}" y2="${p2.y - ny}" stroke="#059669" stroke-width="6" stroke-linecap="round" opacity="0.88" />`;
+
+        // Rungs
+        const steps = Math.max(4, Math.floor(len / 26));
+        for (let s = 1; s < steps; s++) {
+          const t = s / steps;
+          const rx = p1.x + dx * t;
+          const ry = p1.y + dy * t;
+          markup += `<line x1="${rx + nx}" y1="${ry + ny}" x2="${rx - nx}" y2="${ry - ny}" stroke="#34d399" stroke-width="4" stroke-linecap="round" />`;
+        }
+      });
+
+      // Draw Friendly Snakes
+      Object.entries(SNAKES).forEach(([fromStr, toStr]) => {
+        const p1 = getSvgCenter(Number(fromStr));
+        const p2 = getSvgCenter(Number(toStr));
+        const midX = (p1.x + p2.x) / 2;
+        const midY = (p1.y + p2.y) / 2;
+        const dx = p2.x - p1.x;
+        const dy = p2.y - p1.y;
+        const c1x = midX - dy * 0.25;
+        const c1y = midY + dx * 0.25;
+
+        const d = `M ${p1.x} ${p1.y} Q ${c1x} ${c1y} ${p2.x} ${p2.y}`;
+        markup += `<path d="${d}" fill="none" stroke="#e11d48" stroke-width="11" stroke-linecap="round" opacity="0.72" />`;
+        markup += `<path d="${d}" fill="none" stroke="#fda4af" stroke-width="4" stroke-dasharray="6 9" stroke-linecap="round" />`;
+        // Friendly snake head at start (from)
+        markup += `<circle cx="${p1.x}" cy="${p1.y}" r="10" fill="#e11d48" stroke="#fff" stroke-width="2" />`;
+        markup += `<circle cx="${p1.x - 3}" cy="${p1.y - 2}" r="1.8" fill="#fff" />`;
+        markup += `<circle cx="${p1.x + 3}" cy="${p1.y - 2}" r="1.8" fill="#fff" />`;
+      });
+
+      svg.innerHTML = markup;
+    }
+
+    function renderBoard() {
+      const grid = document.getElementById("boardGrid");
+      const svg = document.getElementById("boardSvg");
+      grid.innerHTML = "";
+      grid.appendChild(svg);
+
+      // Build cells top-to-bottom (row 0 to 4), left-to-right (col 0 to 4)
+      for (let row = 0; row < 5; row++) {
+        for (let col = 0; col < 5; col++) {
+          const rowFromBottom = 4 - row;
+          const colInRow = (rowFromBottom % 2 === 0) ? col : (4 - col);
+          const sq = rowFromBottom * 5 + colInRow + 1;
+
+          const cell = document.createElement("div");
+          cell.id = `cell-${sq}`;
+          const colorClass = `cell-c${((sq - 1) % 5) + 1}`;
+          cell.className = `cell ${colorClass}`;
+
+          let badge = "";
+          let emoji = "";
+          let wordLabel = "";
+
+          if (sq === 1) {
+            cell.classList.add("cell-start");
+            emoji = "🚀";
+            wordLabel = "START";
+          } else if (sq === 25) {
+            cell.classList.add("cell-finish");
+            emoji = "🏆";
+            wordLabel = "FINISH";
+          } else {
+            const v = boardWords[sq];
+            emoji = v.emoji;
+            wordLabel = v.word;
+            if (LADDERS[sq]) {
+              cell.classList.add("cell-ladder");
+              badge = `🪜`;
+            } else if (SNAKES[sq]) {
+              cell.classList.add("cell-snake");
+              badge = `🐍`;
+            } else if (STAR_SQUARES.has(sq)) {
+              cell.classList.add("cell-star");
+              badge = `⭐`;
+            }
+          }
+
+          cell.innerHTML = `
+            <span class="cell-num">${sq}</span>
+            ${badge ? `<span class="cell-badge">${badge}</span>` : ""}
+            <span class="cell-emoji">${emoji}</span>
+            <span class="cell-word">${wordLabel}</span>
+            <div class="tokens-layer" id="tokens-${sq}"></div>
+          `;
+          grid.appendChild(cell);
+        }
+      }
+
+      drawSnakesAndLaddersSvg();
+      renderTokens();
+    }
+
+    function renderTokens() {
+      for (let sq = 1; sq <= 25; sq++) {
+        const layer = document.getElementById(`tokens-${sq}`);
+        if (layer) layer.innerHTML = "";
+      }
+      activePlayers.forEach((p) => {
+        const layer = document.getElementById(`tokens-${p.pos}`);
+        if (!layer) return;
+        const tok = document.createElement("div");
+        tok.className = "token";
+        tok.style.borderColor = p.color;
+        tok.textContent = p.avatar;
+        layer.appendChild(tok);
+      });
+    }
+
+    function renderScoreboard() {
+      const sb = document.getElementById("scoreboard");
+      sb.innerHTML = activePlayers.map((p, idx) => `
+        <div class="score-chip ${idx === currentTurn ? "active-turn" : ""}">
+          <div class="score-avatar">${p.avatar}</div>
+          <div class="score-info">
+            <div class="score-name">${p.name}</div>
+            <div class="score-meta">
+              <span>⭐ ${p.stars}</span>
+              <span>📍 ${p.pos}/25</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      const curr = activePlayers[currentTurn];
+      document.getElementById("turnPlayerText").textContent = `${curr.avatar} ${curr.name}`;
+    }
+
+    /* =========================================================
+       9. GAME FLOW: START, DICE ROLL, MOVEMENT
+       ========================================================= */
+    function startGame() {
+      const count = state.mode === "solo" ? 1 : state.playerCount;
+      activePlayers = [];
+      for (let i = 0; i < count; i++) {
+        const cfg = state.playersConfig[i];
+        activePlayers.push({
+          id: i,
+          name: (cfg.name && cfg.name.trim()) ? cfg.name.trim() : DEFAULT_NAMES[i],
+          avatar: cfg.avatar || AVATARS[i],
+          color: PLAYER_COLORS[i],
+          pos: 1,
+          stars: 0
+        });
+      }
+      currentTurn = 0;
+      sessionHistory = [];
+      isRolling = false;
+      document.getElementById("diceFace").textContent = "🎲";
+      document.getElementById("btnRollDice").disabled = false;
+
+      assignBoardWords();
+      renderBoard();
+      renderScoreboard();
+      switchScreen("gameScreen");
+      showToast(`Level ${state.selectedLevel}: ${getLevelName(state.selectedLevel)} dimulai!`);
+    }
+
+    function sleep(ms) {
+      return new Promise(res => setTimeout(res, ms));
+    }
+
+    async function rollDice() {
+      if (isRolling) return;
+      isRolling = true;
+      const btn = document.getElementById("btnRollDice");
+      const face = document.getElementById("diceFace");
+      btn.disabled = true;
+      face.classList.add("rolling");
+
+      const diceIcons = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣", "6️⃣"];
+      for (let i = 0; i < 8; i++) {
+        face.textContent = diceIcons[Math.floor(Math.random() * 6)];
+        await sleep(60);
+      }
+
+      const roll = Math.floor(Math.random() * 6) + 1;
+      face.classList.remove("rolling");
+      face.textContent = diceIcons[roll - 1];
+
+      const player = activePlayers[currentTurn];
+      const targetPos = Math.min(25, player.pos + roll);
+
+      // Step-by-step hopping animation
+      while (player.pos < targetPos) {
+        player.pos += 1;
+        renderTokens();
+        renderScoreboard();
+        await sleep(230);
+      }
+
+      if (player.pos >= 25) {
+        triggerFinishScreen(player);
+        return;
+      }
+
+      // Open interactive vocabulary modal for landed square
+      openVocabModal(player.pos);
+    }
+
+    function endTurn() {
+      renderTokens();
+      renderScoreboard();
+      if (activePlayers.length > 1) {
+        currentTurn = (currentTurn + 1) % activePlayers.length;
+      }
+      renderScoreboard();
+      isRolling = false;
+      document.getElementById("btnRollDice").disabled = false;
+    }
+
+    /* =========================================================
+       10. INTERACTIVE VOCABULARY MODAL
+       ========================================================= */
+    function openVocabModal(square) {
+      const vocab = boardWords[square];
+      if (!vocab) {
+        endTurn();
+        return;
+      }
+
+      // Track session history for finish review
+      if (!sessionHistory.some(v => v.word === vocab.word)) {
+        sessionHistory.push(vocab);
+      }
+
+      const isLadder = Boolean(LADDERS[square]);
+      const isSnake = Boolean(SNAKES[square]);
+      const isStar = STAR_SQUARES.has(square);
+
+      currentModalCtx = { square, vocab, isLadder, isSnake, isStar };
+
+      // Pill badge
+      const pill = document.getElementById("modalTypePill");
+      if (isLadder) {
+        pill.className = "modal-type-pill pill-ladder";
+        pill.textContent = `🪜 Tangga! (${square} → ${LADDERS[square]})`;
+      } else if (isSnake) {
+        pill.className = "modal-type-pill pill-snake";
+        pill.textContent = `🐍 Ular Ramah (${square} → ${SNAKES[square]})`;
+      } else if (isStar) {
+        pill.className = "modal-type-pill pill-star";
+        pill.textContent = `⭐ Kotak Bintang: Act It Out!`;
+      } else {
+        pill.className = "modal-type-pill pill-normal";
+        pill.textContent = `🟩 Kotak ${square} • Kosakata`;
+      }
+
+      document.getElementById("modalEmoji").textContent = vocab.emoji;
+      document.getElementById("modalWord").textContent = vocab.word;
+      document.getElementById("modalWordMeaning").textContent = `Arti: ${vocab.wordMeaning}`;
+      document.getElementById("modalWordMeaning").classList.remove("hidden");
+      document.getElementById("modalPhonetic").textContent = `Cara baca: ${vocab.phonetic}`;
+      document.getElementById("modalSentence").textContent = `"${vocab.sentence}"`;
+      document.getElementById("modalMeaning").textContent = vocab.meaning;
+      document.getElementById("modalMeaning").classList.add("show");
+      document.getElementById("btnToggleMeaning").textContent = "🙈 Sembunyikan Arti";
+      document.getElementById("challengeFeedback").textContent = "";
+      document.getElementById("speechFallbackNote").style.display = "none";
+      resetMicUI();
+
+      const promptEl = document.getElementById("challengePrompt");
+      const controlsEl = document.getElementById("challengeControls");
+      controlsEl.innerHTML = "";
+
+      if (isLadder) {
+        // 2-option fill-in-the-blank quiz to climb the ladder
+        promptEl.textContent = `Jawab untuk naik tangga! Lengkapi: "${vocab.quizPrompt}"`;
+        const optWrap = document.createElement("div");
+        optWrap.className = "quiz-options";
+        shuffle(vocab.options).forEach(opt => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "btn btn-sky";
+          b.textContent = opt;
+          b.addEventListener("click", () => handleLadderAnswer(opt));
+          optWrap.appendChild(b);
+        });
+        controlsEl.appendChild(optWrap);
+      } else if (isSnake) {
+        // Friendly Echo Challenge
+        promptEl.textContent = "Oops, ada ular ramah! Ulangi kalimat di atas 1x bersama Ayah ya:";
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn btn-coral btn-block";
+        b.textContent = "Sudah Ulangi Kalimat 🐍";
+        b.addEventListener("click", handleSnakeSlide);
+        controlsEl.appendChild(b);
+      } else if (isStar) {
+        // Act It Out charades
+        promptEl.textContent = `Peragakan kata "${vocab.word}" tanpa suara! Biar yang lain menebak 😊`;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn btn-yellow btn-block";
+        b.textContent = "Sudah Peragakan! (+1 ⭐)";
+        b.addEventListener("click", () => markWordResult(true, 1));
+        controlsEl.appendChild(b);
+      } else {
+        // Normal square: echo + self-check
+        promptEl.textContent = "Ucapkan ulang kalimatnya dengan lantang!";
+        const stack = document.createElement("div");
+        stack.className = "action-stack";
+
+        const btnDone = document.createElement("button");
+        btnDone.type = "button";
+        btnDone.className = "btn btn-mint btn-block";
+        btnDone.textContent = "Sudah Ucapkan ✅ (+1 ⭐)";
+        btnDone.addEventListener("click", () => markWordResult(true, 1));
+
+        const btnReview = document.createElement("button");
+        btnReview.type = "button";
+        btnReview.className = "btn btn-soft btn-block";
+        btnReview.textContent = "Ulangi Nanti 🔁";
+        btnReview.addEventListener("click", () => markWordResult(false, 0));
+
+        stack.appendChild(btnDone);
+        stack.appendChild(btnReview);
+        controlsEl.appendChild(stack);
+      }
+
+      document.getElementById("vocabModal").classList.add("open");
+      // Auto-speak the word gently on landing
+      setTimeout(() => speakText(vocab.word, 0.9), 260);
+    }
+
+    function closeVocabModal() {
+      stopMicCheck();
+      document.getElementById("vocabModal").classList.remove("open");
+    }
+
+    function recordMastery(word, isMastered) {
+      if (isMastered) {
+        if (!state.masteredWords.includes(word)) state.masteredWords.push(word);
+        state.reviewWords = state.reviewWords.filter(w => w !== word);
+      } else {
+        if (!state.reviewWords.includes(word)) state.reviewWords.push(word);
+      }
+      saveData();
+    }
+
+    async function handleLadderAnswer(chosen) {
+      const { vocab, square } = currentModalCtx;
+      const fb = document.getElementById("challengeFeedback");
+      const player = activePlayers[currentTurn];
+
+      if (chosen.toLowerCase() === vocab.answer.toLowerCase()) {
+        fb.style.color = "#059669";
+        fb.textContent = "Benar! Hebat sekali, naik tangga (+2 ⭐)!";
+        player.stars += 2;
+        recordMastery(vocab.word, true);
+        await sleep(750);
+        closeVocabModal();
+        player.pos = LADDERS[square];
+        showToast(`🪜 Naik ke kotak ${player.pos}!`);
+        renderTokens();
+        renderScoreboard();
+        if (player.pos >= 25) {
+          triggerFinishScreen(player);
+        } else {
+          endTurn();
+        }
+      } else {
+        fb.style.color = "#e11d48";
+        fb.textContent = `Belum tepat, coba dengar lagi ya! Jawabannya adalah "${vocab.answer}".`;
+        recordMastery(vocab.word, false);
+        await sleep(1100);
+        closeVocabModal();
+        endTurn();
+      }
+    }
+
+    async function handleSnakeSlide() {
+      const { vocab, square } = currentModalCtx;
+      const player = activePlayers[currentTurn];
+      recordMastery(vocab.word, true);
+      closeVocabModal();
+      player.pos = SNAKES[square];
+      showToast(`🐍 Meluncur pelan ke kotak ${player.pos}`);
+      renderTokens();
+      renderScoreboard();
+      endTurn();
+    }
+
+    function markWordResult(mastered, starsEarned) {
+      const { vocab } = currentModalCtx;
+      const player = activePlayers[currentTurn];
+      if (starsEarned > 0) player.stars += starsEarned;
+      recordMastery(vocab.word, mastered);
+      closeVocabModal();
+      showToast(mastered ? `Hebat! +${starsEarned} ⭐` : "Disimpan untuk diulang nanti 🔁");
+      endTurn();
+    }
+
+    /* =========================================================
+       11. MINI DICTIONARY (KAMUS MINI)
+       ========================================================= */
+    let currentDictFilter = "all";
+
+    function renderDictionary() {
+      const list = document.getElementById("dictList");
+      const words = currentDictFilter === "all"
+        ? VOCAB_BANK
+        : VOCAB_BANK.filter(v => v.level === Number(currentDictFilter));
+
+      list.innerHTML = words.map(v => {
+        const isMastered = state.masteredWords.includes(v.word);
+        const isReview = state.reviewWords.includes(v.word);
+        const badge = isMastered
+          ? `<span class="status-badge badge-mastered">Mastered</span>`
+          : isReview
+            ? `<span class="status-badge badge-review">Perlu Diulang</span>`
+            : "";
+
+        return `
+          <div class="dict-item">
+            <div class="dict-left">
+              <div class="dict-emoji">${v.emoji}</div>
+              <div>
+                <div class="dict-word">${v.word} <span class="dict-meaning-pill">${v.wordMeaning}</span>${badge}</div>
+                <div class="dict-sub">Lv ${v.level} • Cara baca: ${v.phonetic}</div>
+                <div class="dict-sentence">"${v.sentence}" — <em>${v.meaning}</em></div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-sky" data-speak="${v.word.replace(/"/g, "&quot;")}">🔊</button>
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll("button[data-speak]").forEach(btn => {
+        btn.addEventListener("click", () => speakText(btn.dataset.speak, 0.9));
+      });
+    }
+
+    /* =========================================================
+       12. FINISH SCREEN & CONFETTI ANIMATION
+       ========================================================= */
+    function triggerFinishScreen(winner) {
+      isRolling = false;
+      document.getElementById("winnerHeadline").textContent = `Yay! ${winner.avatar} ${winner.name} Finish!`;
+
+      const sorted = [...activePlayers].sort((a, b) => b.stars - a.stars || b.pos - a.pos);
+      document.getElementById("leaderboard").innerHTML = sorted.map((p, idx) => `
+        <div class="leader-row ${idx === 0 ? "first" : ""}">
+          <span>${idx === 0 ? "🥇" : idx === 1 ? "🥈" : "🏅"} ${p.avatar} ${p.name}</span>
+          <span>⭐ ${p.stars}</span>
+        </div>
+      `).join("");
+
+      // 3 highlighted words from session
+      const reviewWords = shuffle(sessionHistory.length ? sessionHistory : VOCAB_BANK.filter(v => v.level === state.selectedLevel)).slice(0, 3);
+      document.getElementById("sessionReviewList").innerHTML = reviewWords.map(v => `
+        <div class="review-chip">
+          <div>
+            <strong>${v.emoji} ${v.word}</strong> <span style="color:#0284c7;font-size:12px;">(${v.phonetic})</span>
+            <div style="font-size:12px;color:#475569;">${v.sentence}</div>
+          </div>
+          <button type="button" class="btn btn-sm btn-sky" data-rev="${v.word}">🔊</button>
+        </div>
+      `).join("");
+
+      document.querySelectorAll("button[data-rev]").forEach(btn => {
+        btn.addEventListener("click", () => speakText(btn.dataset.rev, 0.85));
+      });
+
+      switchScreen("finishScreen");
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      canvas.style.display = "block";
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#38bdf8", "#34d399", "#fbbf24", "#fb7185", "#a78bfa"];
+      const pieces = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: 8 + Math.random() * 8,
+        h: 6 + Math.random() * 6,
+        vy: 2.5 + Math.random() * 3.5,
+        vx: -1.5 + Math.random() * 3,
+        rot: Math.random() * Math.PI,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += 0.06;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 210) {
+          requestAnimationFrame(draw);
+        } else {
+          canvas.style.display = "none";
+        }
+      }
+      draw();
+    }
+
+    /* =========================================================
+       13. EVENT BINDINGS & INIT
+       ========================================================= */
+    function updateFullscreenButton() {
+      const btn = document.getElementById("btnToggleFullscreen");
+      if (!btn) return;
+      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      document.documentElement.classList.toggle("is-fullscreen", isFs);
+      btn.textContent = isFs ? "🗗 Normal" : "⛶ Full";
+      btn.title = isFs ? "Kembali ke Tampilan Normal" : "Mode Layar Penuh";
+    }
+
+    async function toggleFullscreen() {
+      const docEl = document.documentElement;
+      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      try {
+        if (!isFs) {
+          if (docEl.requestFullscreen) {
+            await docEl.requestFullscreen();
+          } else if (docEl.webkitRequestFullscreen) {
+            await docEl.webkitRequestFullscreen();
+          } else {
+            showToast("Browser ini tidak mendukung mode fullscreen.");
+          }
+        } else {
+          if (document.exitFullscreen) {
+            await document.exitFullscreen();
+          } else if (document.webkitExitFullscreen) {
+            await document.webkitExitFullscreen();
+          }
+        }
+      } catch (e) {
+        showToast("Tidak dapat masuk ke mode fullscreen di tampilan ini.");
+      }
+      updateFullscreenButton();
+    }
+
+    function bindEvents() {
+      // Fullscreen toggle
+      document.getElementById("btnToggleFullscreen").addEventListener("click", toggleFullscreen);
+      document.addEventListener("fullscreenchange", updateFullscreenButton);
+      document.addEventListener("webkitfullscreenchange", updateFullscreenButton);
+
+      // Mode selector
+      document.getElementById("modeSoloBtn").addEventListener("click", () => {
+        state.mode = "solo";
+        saveData();
+        renderSetupUI();
+      });
+      document.getElementById("modeTeamBtn").addEventListener("click", () => {
+        state.mode = "vs";
+        saveData();
+        renderSetupUI();
+      });
+
+      // Player count pills
+      document.querySelectorAll(".count-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.playerCount = Number(btn.dataset.count);
+          saveData();
+          renderSetupUI();
+        });
+      });
+
+      // Level selector
+      document.querySelectorAll(".level-card").forEach(card => {
+        card.addEventListener("click", () => {
+          state.selectedLevel = Number(card.dataset.level);
+          saveData();
+          renderSetupUI();
+        });
+      });
+
+      // Start & navigation
+      document.getElementById("btnStartGame").addEventListener("click", startGame);
+      document.getElementById("btnBackSetup").addEventListener("click", () => {
+        switchScreen("setupScreen");
+      });
+      document.getElementById("btnRollDice").addEventListener("click", rollDice);
+      document.getElementById("btnPlayAgain").addEventListener("click", startGame);
+      document.getElementById("btnFinishMenu").addEventListener("click", () => switchScreen("setupScreen"));
+
+      // Audio buttons inside vocab modal
+      document.getElementById("btnSpeakWordNormal").addEventListener("click", () => {
+        if (currentModalCtx) speakText(currentModalCtx.vocab.word, 1.0);
+      });
+      document.getElementById("btnSpeakWordSlow").addEventListener("click", () => {
+        if (currentModalCtx) speakText(currentModalCtx.vocab.word, 0.75);
+      });
+      document.getElementById("btnSpeakSentNormal").addEventListener("click", () => {
+        if (currentModalCtx) speakText(currentModalCtx.vocab.sentence, 1.0);
+      });
+      document.getElementById("btnSpeakSentSlow").addEventListener("click", () => {
+        if (currentModalCtx) speakText(currentModalCtx.vocab.sentence, 0.75);
+      });
+      document.getElementById("btnMicCheck").addEventListener("click", startMicCheck);
+
+      // Toggle meaning (both word meaning & sentence translation)
+      document.getElementById("btnToggleMeaning").addEventListener("click", () => {
+        const m = document.getElementById("modalMeaning");
+        const wm = document.getElementById("modalWordMeaning");
+        const shown = m.classList.toggle("show");
+        wm.classList.toggle("hidden", !shown);
+        document.getElementById("btnToggleMeaning").textContent = shown ? "🙈 Sembunyikan Arti" : "👀 Tampilkan Arti";
+      });
+
+      // Mini dictionary
+      document.getElementById("btnOpenDict").addEventListener("click", () => {
+        renderDictionary();
+        document.getElementById("dictModal").classList.add("open");
+      });
+      document.getElementById("btnCloseDict").addEventListener("click", () => {
+        document.getElementById("dictModal").classList.remove("open");
+      });
+      document.querySelectorAll("#dictFilter button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentDictFilter = btn.dataset.dlevel;
+          document.querySelectorAll("#dictFilter button").forEach(b => {
+            b.className = b === btn ? "btn btn-sm btn-sky" : "btn btn-sm btn-soft";
+          });
+          renderDictionary();
+        });
+      });
+
+      // Close dictionary on backdrop tap
+      document.getElementById("dictModal").addEventListener("click", (e) => {
+        if (e.target.id === "dictModal") {
+          document.getElementById("dictModal").classList.remove("open");
+        }
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadSavedData();
+      renderSetupUI();
+      bindEvents();
+    });
+  </script>
+</body>
+</html>
